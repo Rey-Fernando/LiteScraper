@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lite Web Scraper</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 12px; width: 260px; }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      label { display: block; font-size: 12px; margin-bottom: 6px; }
+      select, button { width: 100%; padding: 8px; font-size: 13px; }
+      button { margin-top: 10px; background: #111827; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      .note { color: #6b7280; font-size: 11px; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Lite Web Scraper</h1>
+    <label for="format">Formato de exportación</label>
+    <select id="format">
+      <option value="json">JSON</option>
+      <option value="csv">CSV</option>
+      <option value="md">Markdown</option>
+    </select>
+    <button id="scrape">Scrapear y descargar</button>
+    <div class="note">Se exporta el texto visible y metadatos básicos.</div>
+    <script src="popup.js" type="module"></script>
+  </body>
+  </html>
+
+

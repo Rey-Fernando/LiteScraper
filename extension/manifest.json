@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Lite Web Scraper",
+  "version": "0.1.0",
+  "description": "Scrape the current page and export to CSV, JSON, or Markdown.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_title": "Scrape this page",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
+
