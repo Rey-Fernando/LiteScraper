@@ -1,9 +1,3 @@
-Genial 🙌, con tus respuestas ya puedo armar un **plan de acción comprensivo**, dividido en **fases evolutivas** (MVP → mejoras → monetización).
-
----
-
-## 🚀 Plan de acción para la extensión de Chrome de Webscraping
-
 ### **Fase 1: MVP (Versión funcional básica)**
 
 Objetivo: tener una extensión ligera que permita scrapear la página actual y exportar los datos manualmente.
@@ -35,15 +29,6 @@ Objetivo: tener una extensión ligera que permita scrapear la página actual y e
 
      * Generar archivo y usar la API de `chrome.downloads` para descargarlo en el formato elegido.
 
-3. **Entrega MVP**
-
-   * Una extensión que:
-
-     1. Se activa en cualquier página.
-     2. Extrae contenido básico.
-     3. Lo guarda en CSV/JSON/MD.
-
----
 
 ### **Fase 2: Mejoras de usabilidad**
 
@@ -52,6 +37,7 @@ Objetivo: permitir un scraping más personalizado sin perder ligereza.
 1. **Selección manual de elementos**
 
    * Modo “selector”: usuario hace clic en la página y el elemento se marca (ej. con borde).
+   * Automate extractionand scrolling
    * Guardar esos selectores CSS y exportar sus contenidos.
 
 2. **Exportación más robusta**
