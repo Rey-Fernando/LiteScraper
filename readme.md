@@ -49,20 +49,35 @@ Objetivo: tener una extensión ligera que permita scrapear la página actual y e
 
 Objetivo: permitir un scraping más personalizado sin perder ligereza.
 
-1. **Selección manual de elementos**
+1. **Descarga específica de tablas**
 
-   * Modo “selector”: usuario hace clic en la página y el elemento se marca (ej. con borde).
-   * Guardar esos selectores CSS y exportar sus contenidos.
+   * Nuevo formato: `CSV (tablas)` en el popup.
+   * Extrae hasta 5 tablas por página (limitadas en `content.js`).
+   * Genera un CSV por tabla concatenado, con encabezado `# Tabla N` como separador.
 
-2. **Exportación más robusta**
+2. **Botón de Copiar (contexto para IA/SLM)**
 
-   * Mejorar el formateo de tablas → CSV/Excel.
-   * Exportar Markdown con estructura clara (listas, títulos, tablas).
+   * Botón dedicado con ícono de portapapeles encima de "Scrapear y descargar".
+   * Copia el contenido según el formato elegido (JSON/CSV/CSV tablas/Markdown/Contexto IA).
+   * Umbral para copiado: ~150KB; si lo supera, se sugiere descargar.
+   * Muestra estimación de tokens (~4 chars/token) y tamaño en KB.
 
-3. **Configuraciones**
+3. **Formato "Contexto IA"**
 
-   * Panel en el popup para guardar “preferencias rápidas” (ej. siempre exportar como JSON).
-   * Opciones para ignorar ciertos elementos (`<script>`, `<style>`, publicidad, etc.).
+   * Formato optimizado para LLMs con título, URL, fecha, resumen y tablas.
+   * Incluye conteo de líneas y palabras para contexto.
+   * Tablas formateadas en Markdown para fácil procesamiento.
+
+4. **Persistencia de preferencias**
+
+   * Recuerda el último formato usado entre sesiones.
+   * Usa `chrome.storage.local` para mantener configuración.
+
+5. **Notas de uso**
+
+   * La extracción de tablas usa `innerText` de celdas, sin estilos.
+   * En páginas restringidas (Chrome Web Store, `chrome:*`) no funciona la inyección.
+   * El límite de 5 tablas y 150KB se puede ajustar en `content.js` y `popup.js`.
 
 ---
 
@@ -118,13 +133,10 @@ Objetivo: convertir la extensión en un producto comercial.
 
 1. Crear **MVP con Manifest V3** (popup con dropdown y botón).
 2. Implementar scraping genérico y descarga local en CSV/JSON/MD.
-3. Probar en Chrome (modo desarrollador) hasta que funcione en sitios comunes.
+3. Añadir `CSV (tablas)` y opción de copiado al portapapeles (listo).
+4. Probar en Chrome (modo desarrollador) hasta que funcione en sitios comunes.
 
----
 
-¿Querés que te prepare ahora mismo la **estructura base del código (manifest, popup, content y background.js)** para que ya tengas la primera versión lista para probar, o preferís que antes definamos juntos el **formato de scraping inicial** (qué datos extraer exactamente de la página en la primera versión)?
-
----
 
 ## 🔧 Instalación y prueba del MVP en Chrome
 
